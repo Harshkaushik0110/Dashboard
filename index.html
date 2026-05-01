@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wanderlust · Live Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="logo">
+      <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+        <path d="M16 3C10 3 5 9.5 5 15c0 3.8 1.7 6.8 4.3 8.8L16 30l6.7-6.2C25.3 21.8 27 18.8 27 15 27 9.5 22 3 16 3z" fill="white" opacity=".85"/>
+        <circle cx="16" cy="14" r="4.5" fill="#e8525a"/>
+      </svg>
+      Wanderlust <span class="logo-sub">Live Dashboard</span>
+    </div>
+    <!-- Dot removed; sync runs silently in the background -->
+    <div class="sync-badge">
+      <span id="syncTxt">Syncing…</span>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="body">
+
+    <div id="loadingMsg" class="loading-full">Fetching live listings from your website…</div>
+
+    <div id="mainContent" style="display:none; flex-direction:column; gap:12px;">
+
+      <!-- KPI Row -->
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-ico">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+          </div>
+          <div>
+            <div class="kpi-lbl">Total listings</div>
+            <div class="kpi-val" id="kTotal">—</div>
+            <div class="kpi-sub" id="kTotalS"></div>
+          </div>
+        </div>
+
+        <div class="kpi">
+          <div class="kpi-ico">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          </div>
+          <div>
+            <div class="kpi-lbl">Avg price/night</div>
+            <div class="kpi-val" id="kAvg">—</div>
+            <div class="kpi-sub">+18% GST</div>
+          </div>
+        </div>
+
+        <div class="kpi">
+          <div class="kpi-ico">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div>
+            <div class="kpi-lbl">Cheapest</div>
+            <div class="kpi-val" id="kCheap">—</div>
+            <div class="kpi-sub" id="kCheapS"></div>
+          </div>
+        </div>
+
+        <div class="kpi">
+          <div class="kpi-ico">
+            <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+          </div>
+          <div>
+            <div class="kpi-lbl">Most expensive</div>
+            <div class="kpi-val" id="kExp">—</div>
+            <div class="kpi-sub" id="kExpS"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="charts-row">
+        <div class="cc">
+          <div class="cc-title">Total listings by location</div>
+          <div class="leg">
+            <span><span class="leg-sq" style="background:rgba(255,255,255,0.9)"></span>Your listings</span>
+            <span><span class="leg-sq" style="background:rgba(255,255,255,0.38);border:1px dashed rgba(255,255,255,0.6)"></span>Avg price (₹00s)</span>
+          </div>
+          <div style="position:relative; height:220px;">
+            <canvas id="barC" role="img" aria-label="Horizontal bar chart of listings by location">Listings by location.</canvas>
+          </div>
+        </div>
+
+        <div class="cc">
+          <div class="cc-title">Price distribution</div>
+          <div class="leg">
+            <span><span class="leg-sq" style="background:rgba(255,255,255,0.9)"></span>Listings count</span>
+            <span><span class="leg-sq" style="background:rgba(255,255,255,0.4)"></span>Cumulative</span>
+          </div>
+          <div style="position:relative; height:220px;">
+            <canvas id="lineC" role="img" aria-label="Line chart of price distribution">Price distribution.</canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compare Section -->
+      <div class="compare-section">
+        <div class="cs-title">Compare two listings</div>
+        <div class="pick-row">
+          <select class="pick-sel" id="selA"><option value="">Select listing A…</option></select>
+          <div class="vs">vs</div>
+          <select class="pick-sel" id="selB"><option value="">Select listing B…</option></select>
+        </div>
+        <button class="cmp-btn" id="cmpBtn" onclick="doCompare()" disabled>Compare</button>
+        <div id="compResult"></div>
+      </div>
+
+    </div><!-- /mainContent -->
+  </div><!-- /body -->
+</div><!-- /wrap -->
+
+<!-- Chart.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<!-- Dashboard logic -->
+<script src="app.js"></script>
+
+</body>
+</html>
